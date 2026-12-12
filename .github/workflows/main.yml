@@ -5,8 +5,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Arxivni ochish
-        run: unzip -o amboss_cloze_android_prototype.zip
+      - name: Arxivni ochish va XML ni tuzatish
+        run: |
+          unzip -o amboss_cloze_android_prototype.zip
+          sed -i 's/android:description="[^"]*"/android:description="@string\/app_name"/g' amboss_cloze_android/app/src/main/res/xml/accessibility_service_config.xml
+          grep -q "import android.widget.LinearLayout" amboss_cloze_android/app/src/main/java/com/example/ambosscloze/ClozeAccessibilityService.kt || sed -i 's/import android.widget.FrameLayout/import android.widget.FrameLayout\nimport android.widget.LinearLayout/' amboss_cloze_android/app/src/main/java/com/example/ambosscloze/ClozeAccessibilityService.kt
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
