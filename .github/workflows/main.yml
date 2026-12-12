@@ -13,10 +13,10 @@ jobs:
           distribution: 'temurin'
       - name: Gradle ornatish va APK yigish
         run: |
-          wget -q https://services.gradle.org/distributions/gradle-8.4-bin.zip
-          unzip -q gradle-8.4-bin.zip
+          wget -q https://services.gradle.org/distributions/gradle-8.9-bin.zip
+          unzip -q gradle-8.9-bin.zip
           cd amboss_cloze_android
-          ../gradle-8.4/bin/gradle assembleDebug --no-daemon
+          ../gradle-8.9/bin/gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: ClozeShield-APK
