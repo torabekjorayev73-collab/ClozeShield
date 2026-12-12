@@ -6,17 +6,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Arxivni ochish
-        run: unzip amboss_cloze_android_prototype.zip
+        run: unzip -o amboss_cloze_android_prototype.zip
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v3
-        with:
-          gradle-version: '8.4'
-      - name: Build Debug APK
-        run: cd amboss_cloze_android && gradle assembleDebug
+      - name: Gradle ornatish va APK yigish
+        run: |
+          wget -q https://services.gradle.org/distributions/gradle-8.4-bin.zip
+          unzip -q gradle-8.4-bin.zip
+          cd amboss_cloze_android
+          ../gradle-8.4/bin/gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: ClozeShield-APK
